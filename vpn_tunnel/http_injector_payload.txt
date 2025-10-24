@@ -1,0 +1,23 @@
+# HTTP Injector payload (use in HTTP Injector -> Payload)
+# Common HTTP request payloads for HTTP Injector. Choose one method and paste it into the Payload field.
+
+# Method A: Standard HTTP GET payload (host header, keep-alive)
+GET http://kyovpn.server-vvip.com/ HTTP/1.1[crlf]
+Host: kyovpn.server-vvip.com[crlf]
+Connection: Keep-Alive[crlf]
+Proxy-Connection: Keep-Alive[crlf]
+[crlf]
+
+# Method B: CONNECT method (useful for some proxies)
+CONNECT kyovpn.server-vvip.com:444 HTTP/1.1[crlf]
+Host: kyovpn.server-vvip.com[crlf]
+User-Agent: Mozilla/5.0[crlf]
+Proxy-Connection: keep-alive[crlf]
+[crlf]
+
+# HTTP Injector SSH settings:
+# SSH Host: kyovpn.server-vvip.com
+# SSH Port: 444 (or 90 for Dropbear)
+# Username: trial-xx
+# Password: kyo
+# Proxy type: HTTP/None (adjust according to your mobile network)

@@ -1,0 +1,12 @@
+# HC Custom (HTTP Custom) configuration fields
+# Copy these values into HC Custom's UI fields.
+
+SSH Host: kyovpn.server-vvip.com
+SSH Port: 444
+SSH Username: trial-xx
+SSH Password: kyo
+SSH Remote Proxy: (leave blank unless instructed by admin)
+Local Socks Port: 1080
+SNI / TLS Hostname: kyovpn.server-vvip.com
+Proxy type: None or HTTP (depends on your APN)
+Custom Payload example:

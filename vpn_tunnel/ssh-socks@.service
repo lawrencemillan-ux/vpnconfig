@@ -1,0 +1,20 @@
+[Unit]
+Description=SSH SOCKS5 tunnel for %i
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/ssh-socks-%i
+# Example ExecStart (reads SSH_PASS from environment file or prompts if unset)
+ExecStart=/usr/bin/ssh -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes -N -D 1080 -p 444 trial-xx@kyovpn.server-vvip.com
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+# Notes:
+# - Copy this file to /etc/systemd/system/ssh-socks@.service to create instances
+#   systemctl enable --now ssh-socks@kyovpn
+# - For security, prefer using key-based auth or an EnvironmentFile that is
+#   readable only by root containing SSH_PASS if you must use password auth.

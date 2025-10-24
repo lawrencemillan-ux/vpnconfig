@@ -1,0 +1,12 @@
+# ssh_config - OpenSSH-style host entry for the kyovpn test server
+# Save this as ~/.ssh/config or use with -F option when running ssh
+Host kyovpn
+    HostName kyovpn.server-vvip.com
+    User trial-xx
+    # Default try OpenSSH port 444. If you want to try Dropbear, use 90:
+    Port 444
+    # IdentityFile is intentionally left commented out because provided credentials use password auth.
+    # IdentityFile ~/.ssh/id_rsa
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    # UseCompression yes  # optional
